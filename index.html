@@ -17,13 +17,35 @@
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
+let balance = 1000; // Начальный баланс
 
-        async function play() {
-            const res = await fetch('/api/roll', { method: 'POST' });
-            const data = await res.json();
-            document.getElementById('result').innerText = data.isWin ? "💎 ПОБЕДА" : "💀 МИМО";
-            alert(data.message);
-        }
+function play() {
+    const resultElement = document.getElementById('result');
+    const balanceElement = document.getElementById('balance');
+    
+    if (balance < 100) {
+        alert("Недостаточно монет! Ставка 100.");
+        return;
+    }
+
+    balance -= 100; // Списываем ставку
+    
+    // Эффект "крутилки" (смайлики меняются)
+    const icons = ['🎰', '🍒', '🍋', '💎', '7️⃣'];
+    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+    
+    // Шанс победы (например, 20%)
+    const isWin = Math.random() < 0.2;
+
+    if (isWin) {
+        balance += 500;
+        resultElement.innerText = "💎 ПОБЕДА!";
+    } else {
+        resultElement.innerText = randomIcon + " МИМО";
+    }
+
+    balanceElement.innerText = `Баланс: ${balance} 🪙`;
+}
     </script>
 </body>
 </html>
