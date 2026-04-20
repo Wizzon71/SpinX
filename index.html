@@ -1,51 +1,74 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { background: #0f0f0f; color: gold; text-align: center; font-family: sans-serif; padding-top: 20%; }
-        button { background: gold; color: black; border: none; padding: 20px 40px; font-size: 20px; border-radius: 10px; font-weight: bold; }
+        body { 
+            background: #0f0f0f; 
+            color: gold; 
+            text-align: center; 
+            font-family: sans-serif; 
+            padding-top: 50px;
+        }
+        button { 
+            background: gold; 
+            color: black; 
+            border: none; 
+            padding: 20px 40px; 
+            font-size: 20px; 
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:active { transform: scale(0.95); }
         #balance { font-size: 24px; margin-bottom: 20px; }
+        #result { font-size: 50px; margin: 20px; min-height: 60px; }
     </style>
 </head>
 <body>
+
     <div id="balance">Баланс: 1000 🪙</div>
-    <div id="result" style="font-size: 50px; margin: 20px;">🎰</div>
+    <div id="result">🎰</div>
     <button onclick="play()">ИГРАТЬ</button>
 
     <script>
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
-let balance = 1000; // Начальный баланс
 
-function play() {
-    const resultElement = document.getElementById('result');
-    const balanceElement = document.getElementById('balance');
-    
-    if (balance < 100) {
-        alert("Недостаточно монет! Ставка 100.");
-        return;
-    }
+        let balance = 1000;
 
-    balance -= 100; // Списываем ставку
-    
-    // Эффект "крутилки" (смайлики меняются)
-    const icons = ['🎰', '🍒', '🍋', '💎', '7️⃣'];
-    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
-    
-    // Шанс победы (например, 20%)
-    const isWin = Math.random() < 0.2;
+        function play() {
+            const resultElement = document.getElementById('result');
+            const balanceElement = document.getElementById('balance');
+            
+            if (balance < 100) {
+                alert("Недостаточно монет! Нужно хотя бы 100.");
+                return;
+            }
 
-    if (isWin) {
-        balance += 500;
-        resultElement.innerText = "💎 ПОБЕДА!";
-    } else {
-        resultElement.innerText = randomIcon + " МИМО";
-    }
+            balance -= 100;
+            balanceElement.innerText = `Баланс: ${balance} 🪙`;
+            
+            // Анимация "крутилки"
+            resultElement.innerText = "⏳";
+            
+            setTimeout(() => {
+                const icons = ['🍒', '🍋', '💎', '7️⃣', '🎰'];
+                const isWin = Math.random() < 0.3; // 30% шанс на победу
 
-    balanceElement.innerText = `Баланс: ${balance} 🪙`;
-}
+                if (isWin) {
+                    balance += 500;
+                    resultElement.innerText = "💎 ПОБЕДА!";
+                } else {
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                    resultElement.innerText = randomIcon + " МИМО";
+                }
+                
+                balanceElement.innerText = `Баланс: ${balance} 🪙`;
+            }, 500);
+        }
     </script>
 </body>
 </html>
