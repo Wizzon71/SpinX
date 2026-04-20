@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #0f0f0f; color: gold; text-align: center; font-family: sans-serif; padding-top: 20%; }
+        button { background: gold; color: black; border: none; padding: 20px 40px; font-size: 20px; border-radius: 10px; font-weight: bold; }
+        #balance { font-size: 24px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div id="balance">Баланс: 1000 🪙</div>
+    <div id="result" style="font-size: 50px; margin: 20px;">🎰</div>
+    <button onclick="play()">ИГРАТЬ</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        async function play() {
+            const res = await fetch('/api/roll', { method: 'POST' });
+            const data = await res.json();
+            document.getElementById('result').innerText = data.isWin ? "💎 ПОБЕДА" : "💀 МИМО";
+            alert(data.message);
+        }
+    </script>
+</body>
+</html>
